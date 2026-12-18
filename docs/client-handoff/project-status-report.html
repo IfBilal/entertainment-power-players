@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Entertainment Power Players — Project Status Report</title>
+<style>
+@page{size:A4;margin:18mm 16mm}
+body{font-family:Inter,Helvetica,Arial,sans-serif;color:#111;font-size:10.5pt;line-height:1.45}
+h1{font-size:22pt;margin:0 0 2pt}h2{font-size:14pt;margin:20pt 0 6pt;border-bottom:2px solid #111;padding-bottom:3pt}
+h3{font-size:11pt;margin:12pt 0 4pt}.sub{color:#555;margin-bottom:12pt}
+table{width:100%;border-collapse:collapse;margin:6pt 0;page-break-inside:auto}tr{page-break-inside:avoid}
+th,td{border:1px solid #ccc;padding:5pt 7pt;text-align:left;vertical-align:top}th{background:#f2f2f2}
+.ok{color:#0a7a2f;font-weight:600}.part{color:#b36b00;font-weight:600}.wait{color:#b00020;font-weight:600}
+.box{border:1px solid #111;padding:8pt 10pt;margin:8pt 0;background:#fafafa}
+a{color:#0b57d0}ul{margin:4pt 0 4pt 16pt;padding:0}
+</style></head><body>
+
+<h1>Entertainment Power Players®</h1>
+<div class="sub">Project Status Report &nbsp;·&nbsp; Release build v1.0.2 &nbsp;·&nbsp; 19 December 2026</div>
+
+<div class="box">
+<b>Download the Android app (APK):</b> <a href="https://expo.dev/artifacts/eas/1BlHzEU3CmjNtuSjFTbc8dvHTLV0uxR9GBiAiZOsTqI.apk">https://expo.dev/artifacts/eas/1BlHzEU3CmjNtuSjFTbc8dvHTLV0uxR9GBiAiZOsTqI.apk</a><br>
+Open the link on an Android phone, download the file and install it. If Android asks, allow "Install from this source". Nothing else is needed — create an account in the app and use it like a normal app.
+</div>
+
+<h2>1. Summary</h2>
+<p>The Entertainment Power Players mobile app and its admin web panel are built, connected to a live backend, and ready for client review. All four product pillars from the original brief — Directory, Tracker, Challenges and Quotes — are working, together with the later-added <i>Power Moves</i> questions module, accounts, subscriptions and the admin panel. What remains is mainly <b>content and accounts that only the client can provide</b> (listed in section 5), plus final store submission.</p>
+
+<h2>2. What was built</h2>
+<h3>Mobile app (Android build attached; iOS code-complete, awaiting Apple account)</h3>
+<table>
+<tr><th style="width:24%">Area</th><th>What it does</th><th style="width:13%">Status</th></tr>
+<tr><td>Navigation</td><td>Four bottom tabs as requested: <b>Home, Power Moves, Challenges, Search</b>, with house / lightning-bolt / trophy / magnifier icons. Profile opens from the avatar on Home.</td><td class="ok">Done</td></tr>
+<tr><td>Design</td><td>White light theme, Inter font, centred layouts, ® on the brand name, larger buttons, no photos of real people anywhere, characterised category icons (sunglasses for Fashion, basketball for Sports).</td><td class="ok">Done</td></tr>
+<tr><td>Directory (Search tab)</td><td>5 categories (Fashion, Film/TV, Gaming, Music, Sports), A–Z list with jump bar, search, role/city filters, favourites, "mark as contacted", tap-to-call / email / web. Contact details are Pro-only.</td><td class="ok">Done</td></tr>
+<tr><td>Tracker (via Home)</td><td>Weekly log of contacts, events and follow-ups against goals; 8-week trend chart; history with swipe-to-delete.</td><td class="ok">Done</td></tr>
+<tr><td>Challenges</td><td>6 tracks × 10 power-move challenges, including counter-style ones ("Attend 5 Events", "Find 3 Power Players"). Progress is saved to the account.</td><td class="ok">Done</td></tr>
+<tr><td>Quotes</td><td>Quote feed, quote of the day, favourites, branded image share. Server-side rotation so a member never sees the same quote within 224 days (32 weeks).</td><td class="ok">Done</td></tr>
+<tr><td>Power Moves (questions)</td><td>Category → group → question → answer → why → power move flow, fully built with CSV import.</td><td class="part">Built — awaiting client's 125 questions</td></tr>
+<tr><td>Accounts</td><td>Email/password, Google sign-in, forgot-password, change email, delete account.</td><td class="ok">Done</td></tr>
+<tr><td>Apple sign-in</td><td>Placeholder button in place; real sign-in needs a client Apple Developer account.</td><td class="wait">Blocked on client</td></tr>
+<tr><td>Subscriptions</td><td>Monthly and annual plans (no free trial), restore purchases, paywall; entitlement is decided on the server, not in the app.</td><td class="part">Built — test mode in this APK (see §4)</td></tr>
+</table>
+
+<h3>Admin web panel (hosted)</h3>
+<p>Full add / edit / deactivate / restore for <b>Contacts, Quotes, Challenges and Questions</b>, categories management, and CSV bulk import with column mapping, preview and per-row error reporting. Nothing is hard-coded into the app: all content can be changed at any time without a new app release. Deletes are soft (items are deactivated, never destroyed).</p>
+
+<h3>Backend</h3>
+<p>Supabase (database with row-level security, authentication, server functions), RevenueCat for billing, admin panel on Vercel. Firebase was replaced early in the project (with client approval) because Firebase's server functions require a paid plan.</p>
+
+<h2>3. Quality checks performed</h2>
+<ul>
+<li>Automated tests: <b>115 mobile tests (41 suites)</b> and <b>59 admin tests</b>, all passing; type-checking clean on both apps.</li>
+<li>End-to-end walkthrough of every screen in every tab with live data, on both free and Pro test accounts, with no errors.</li>
+<li>Pro-gating verified against the real database (free users see categories and counts but not contact details).</li>
+<li>Test Store purchase run through the full pipeline (paywall → purchase → webhook → server entitlement → unlocked content).</li>
+</ul>
+<p>Not yet done: testing on a range of physical Android/iOS devices and real-money store purchases. These are part of the final submission phase (§5).</p>
+
+<h2>4. Important notes about this build</h2>
+<ul>
+<li><b>Purchases are in test mode.</b> This APK offers a demo "Activate Premium (test)" unlock so you can review all Pro content. No real money is charged. Real billing is switched on at submission by swapping in the client's store keys — no code change needed.</li>
+<li><b>Content is placeholder-complete, not final.</b> The app has 223 of the client's quotes loaded; the Power Moves question list is empty until the 125 questions are supplied.</li>
+<li><b>Apple sign-in</b> is a clearly-labelled placeholder.</li>
+<li>This is an installable Android build for review, not yet a Google Play release.</li>
+</ul>
+
+<h2>5. What remains</h2>
+<table>
+<tr><th style="width:5%">#</th><th>Item</th><th style="width:22%">Owner</th><th style="width:32%">Notes</th></tr>
+<tr><td>1</td><td>125 Power Moves questions (question, answer, why, power move, category)</td><td>Client</td><td>Use the provided CSV template; loads in minutes via the admin panel.</td></tr>
+<tr><td>2</td><td>2 more quotes (client's file contains 223; target was 225)</td><td>Client</td><td>Same import path.</td></tr>
+<tr><td>3</td><td>Apple Developer account ($99/yr)</td><td>Client</td><td>Needed for the iPhone app and Apple sign-in.</td></tr>
+<tr><td>4</td><td>Google Play Console account ($25 one-time)</td><td>Client</td><td>Needed to publish on Google Play.</td></tr>
+<tr><td>5</td><td>RevenueCat real store keys / products</td><td>Client + Developer</td><td>Replace test keys; first real purchase = final billing test.</td></tr>
+<tr><td>6</td><td>Store listing: icon, screenshots, description, privacy policy, support email</td><td>Client + Developer</td><td>Developer can prepare drafts on request.</td></tr>
+<tr><td>7</td><td>Real-device QA, iOS build, store submission</td><td>Developer</td><td>Starts once items 3–6 are in place.</td></tr>
+<tr><td>8</td><td>Real Apple sign-in and Apple in-app purchase</td><td>Developer</td><td>After item 3.</td></tr>
+</table>
+<p>Full instructions for the client-side items are in the separate documents <i>Open Items Requiring Client Action</i> and <i>Client Setup Checklist</i>.</p>
+
+<h2>6. Client review and revisions</h2>
+<div class="box">
+We welcome the client's feedback on this build. <b>Any changes the client would like — to design, wording, behaviour or content — will be made.</b> Please review the app and send your revisions as a single consolidated list where possible (screen name + what you would like changed); we will implement them and issue an updated build. Content changes (contacts, quotes, challenges, questions) can be made immediately by the client through the admin panel without waiting for a new release.
+</div>
+
+<h2>7. How to give feedback</h2>
+<ul>
+<li>Install the APK and sign up with any email address.</li>
+<li>Note anything to change: screen, what you expected, what you saw (a screenshot helps).</li>
+<li>Send the list to your project contact; we will confirm each item and report back once it is done.</li>
+</ul>
+</body></html>
